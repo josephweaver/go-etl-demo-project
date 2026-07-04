@@ -18,7 +18,13 @@ The project provides a small, readable set of JSON files that demonstrate how GO
 go-etl-demo-project/
   README.md
   project.json
-  workflow-1.json
+  submissions/
+    demo-workflow-run.json
+  workflows/
+    demo-workflow.json
+    demo-summary-workflow.json
+  data/
+    demo-summary-input.txt
 ```
 
 ## Notes
