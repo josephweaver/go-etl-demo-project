@@ -1,0 +1,7 @@
+{
+  "type": "system_python",
+  "description": "Use the host system Python interpreter with no third-party packages.",
+  "python_executable": "python3",
+  "third_party_packages": [],
+  "package_installation": "none"
+}

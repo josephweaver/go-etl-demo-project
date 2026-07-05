@@ -1,0 +1,151 @@
+{
+  "workflow": {
+    "ID": "python-hello",
+    "Variables": [
+      {
+        "name": {
+          "namespace": "workflow",
+          "key": "hello_runs"
+        },
+        "type": "list",
+        "expression": [
+          {
+            "type": "object",
+            "expression": {
+              "id": {
+                "type": "string",
+                "expression": "hello"
+              },
+              "message": {
+                "type": "string",
+                "expression": "hello from GOET"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Steps": [
+      {
+        "ID": "hello-script",
+        "FanOut": {
+          "WorkItem": {
+            "FanOutExpression": "${hello_runs[*]}",
+            "IDTokenAccessor": ".id",
+            "OutputAccessor": ".id",
+            "Type": "python_script",
+            "OutputPrefix": "python-hello",
+            "OutputExtension": ".json",
+            "Parameters": {
+              "python_entrypoint": {
+                "type": "path",
+                "value": "scripts/hello.py"
+              },
+              "python_environment": {
+                "type": "path",
+                "value": "environments/system-python.json"
+              },
+              "message": {
+                "type": "string",
+                "value": "pending"
+              }
+            },
+            "ParameterAccessors": {
+              "message": ".message"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "source_manifest": {
+    "files": [
+      {
+        "role": "python_entrypoint",
+        "path": "scripts/hello.py",
+        "content_type": "text/x-python"
+      },
+      {
+        "role": "python_environment",
+        "path": "environments/system-python.json",
+        "content_type": "application/json"
+      },
+      {
+        "role": "support_file",
+        "path": "data/input.json",
+        "content_type": "application/json"
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": {
+        "namespace": "worker_config",
+        "key": "worker_target_environment"
+      },
+      "type": "string",
+      "expression": "local"
+    },
+    {
+      "name": {
+        "namespace": "worker_config",
+        "key": "worker_start_executable"
+      },
+      "type": "string",
+      "expression": "go"
+    },
+    {
+      "name": {
+        "namespace": "worker_config",
+        "key": "worker_start_args"
+      },
+      "type": "list",
+      "expression": [
+        {
+          "type": "string",
+          "expression": "run"
+        },
+        {
+          "type": "string",
+          "expression": "./cmd/worker"
+        },
+        {
+          "type": "string",
+          "expression": "./cmd/worker/demo-config.json"
+        }
+      ]
+    },
+    {
+      "name": {
+        "namespace": "worker_config",
+        "key": "worker_min_count"
+      },
+      "type": "int",
+      "expression": 1
+    },
+    {
+      "name": {
+        "namespace": "worker_config",
+        "key": "worker_max_count"
+      },
+      "type": "int",
+      "expression": 1
+    },
+    {
+      "name": {
+        "namespace": "worker_config",
+        "key": "worker_count_per_start"
+      },
+      "type": "int",
+      "expression": 1
+    },
+    {
+      "name": {
+        "namespace": "worker_config",
+        "key": "worker_min_elapsed_time_between_starts"
+      },
+      "type": "string",
+      "expression": "0s"
+    }
+  ]
+}

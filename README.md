@@ -1,34 +1,64 @@
 # go-etl-demo-project
 
-Client-facing demo project files for GORC ETL workflows.
+Client-facing demo project files for GOET ETL workflows.
 
-This repository is intended to hold the project metadata and workflow definitions that a client would provide or review when configuring ETL jobs in GORC. Example files may include:
+This repository keeps the small JSON fixtures that a client would submit or review when configuring workflows. The existing demo files remain available:
 
-- `project.json` - top-level project configuration and metadata.
-- `workflow-1.json` - an example workflow definition for an ETL pipeline.
-- Additional `workflow-*.json` files for other pipeline examples.
+- `project.json`
+- `workflows/demo-workflow.json`
+- `workflows/demo-summary-workflow.json`
+- `workflows/demo-local-singularity-workflow.json`
+- `workflows/demo-fake-hpcc-workflow.json`
+- `workflows/demo-docker-slurm-workflow.json`
+- `submissions/demo-workflow-run.json`
+- `submissions/demo-local-singularity-workflow-run.json`
+- `submissions/demo-fake-hpcc-workflow-run.json`
+- `data/demo-summary-input.txt`
+- `data/demo-summary-input-2.txt`
 
-## Purpose
+## Python Fixture
 
-The project provides a small, readable set of JSON files that demonstrate how GORC represents ETL projects and workflows outside of internal implementation code. These files can be used for demos, documentation, testing, or client review.
+The new `python-hello` fixture proves the source-admission-to-Python-execution path with local source-reference admission.
 
-## Suggested Structure
+- `workflows/python-hello.json` declares a top-level `source_manifest`, a single `python_script` work item, and the source files the controller must admit.
+- `submissions/python-hello-local.json` submits that workflow through the local filesystem source provider.
+- `scripts/hello.py` uses only the Python standard library, reads `GOET_INPUT_JSON` when present, and writes one JSON document to `GOET_OUTPUT_JSON`.
+- `environments/system-python.json` is a small placeholder that documents the system-Python runner contract without requiring virtualenv, conda, uv, pip, or network access.
+- `data/input.json` is a tiny client-facing sample input file that the workflow stages as a support file.
+
+## Layout
 
 ```text
 go-etl-demo-project/
   README.md
   project.json
-  submissions/
-    demo-workflow-run.json
   workflows/
-    demo-workflow.json
-    demo-summary-workflow.json
+    demo-*.json
+    python-hello.json
+  submissions/
+    demo-*.json
+    python-hello-local.json
+  scripts/
+    hello.py
+  environments/
+    system-python.json
   data/
     demo-summary-input.txt
+    demo-summary-input-2.txt
+    input.json
 ```
+
+## Manual Run Notes
+
+The fixture is intentionally small and uses local source-reference admission. If the full end-to-end flow is not automated in your environment, the usual sequence is:
+
+1. Start the GOET controller from the `go-etl` repository.
+2. Start the GOET worker so it can claim queued work.
+3. Submit `submissions/python-hello-local.json`.
+4. Confirm the controller admits `workflows/python-hello.json`, stages the declared source files, and runs `scripts/hello.py` with system Python.
 
 ## Notes
 
 - Keep JSON files formatted and easy to review.
-- Avoid including secrets, credentials, or environment-specific private values.
+- Avoid secrets, credentials, hostnames, usernames, and private paths.
 - Add new workflow files with clear names when demonstrating additional ETL flows.
