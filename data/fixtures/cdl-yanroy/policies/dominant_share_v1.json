@@ -1,0 +1,8 @@
+{
+  "name": "dominant_share_v1",
+  "method": "dominant_share",
+  "background_field_ids": [0],
+  "nodata_field_ids": [0],
+  "min_dominant_fraction": 0.5,
+  "tie_policy": "lowest_crop_code"
+}

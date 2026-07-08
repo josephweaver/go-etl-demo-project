@@ -1,5 +1,98 @@
 {
   "id": "go-etl-demo",
   "name": "GO ETL Demo Project",
-  "description": "Client-facing demo project metadata for local workflow examples."
+  "description": "Client-facing demo project metadata for local workflow examples.",
+  "data_locations": {
+    "fixture_data": {
+      "type": "registered_location",
+      "access": "read_only",
+      "root_ref": "fixture_data_root"
+    },
+    "published_data": {
+      "type": "registered_location",
+      "access": "read_write",
+      "root_ref": "published_data_root"
+    }
+  },
+  "data_providers": {
+    "cdl_fixture_zip": {
+      "provider": "local_file",
+      "kind": "raster_fixture_archive",
+      "format": "zip_csv_grid",
+      "location": {
+        "name": "fixture_data",
+        "path_template": "archives/cdl_${year}_${tile}.zip"
+      },
+      "parameters": ["year", "tile"],
+      "cache": {
+        "strategy": "worker_cache",
+        "cache_key_template": "fixtures/cdl/${year}/${tile}/source.zip",
+        "immutable": true
+      },
+      "archive": {
+        "type": "zip",
+        "select": [
+          {
+            "member_template": "cdl_${year}_${tile}.csv",
+            "as": "cdl.csv",
+            "required": true
+          }
+        ],
+        "expose": "selected_path"
+      }
+    },
+    "yanroy_fixture": {
+      "provider": "registered_location",
+      "kind": "field_id_fixture",
+      "format": "csv_grid",
+      "location": {
+        "name": "fixture_data",
+        "path_template": "yanroy/${tile}.csv"
+      },
+      "parameters": ["tile"],
+      "materialization": {"strategy": "reference"}
+    },
+    "crop_lookup": {
+      "provider": "registered_location",
+      "kind": "lookup_table",
+      "format": "csv",
+      "location": {
+        "name": "fixture_data",
+        "path_template": "lookups/crop_codes.csv"
+      },
+      "materialization": {"strategy": "reference"}
+    },
+    "crop_assignment_policy": {
+      "provider": "registered_location",
+      "kind": "policy",
+      "format": "json",
+      "location": {
+        "name": "fixture_data",
+        "path_template": "policies/dominant_share_v1.json"
+      },
+      "materialization": {"strategy": "reference"}
+    }
+  },
+  "published_data_assets": {
+    "field_cdl_composition_tile": {
+      "kind": "tabular_dataset",
+      "format": "csv",
+      "location": {
+        "name": "published_data",
+        "path_template": "field_cdl_composition/year=${year}/tile=${tile}/field_cdl_composition.csv"
+      },
+      "parameters": ["year", "tile"],
+      "overwrite_policy": "fail_if_exists"
+    },
+    "field_dominant_crop_tile": {
+      "kind": "tabular_dataset",
+      "format": "csv",
+      "location": {
+        "name": "published_data",
+        "path_template": "field_dominant_crop/year=${year}/tile=${tile}/field_dominant_crop.csv"
+      },
+      "parameters": ["year", "tile"],
+      "overwrite_policy": "fail_if_exists"
+    }
+  }
 }

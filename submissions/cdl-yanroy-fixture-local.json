@@ -1,0 +1,5 @@
+{
+  "project": {"repository": "local:demo", "ref": "main", "path": "project.json"},
+  "workflow": {"repository": "local:demo", "ref": "main", "path": "workflows/cdl-yanroy-fixture.json"},
+  "variables": []
+}

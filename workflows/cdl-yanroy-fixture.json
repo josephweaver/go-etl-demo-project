@@ -1,0 +1,165 @@
+{
+  "workflow": {
+    "ID": "cdl-yanroy-fixture",
+    "Variables": [
+      {
+        "name": {"namespace": "workflow", "key": "fixture_tiles"},
+        "type": "list",
+        "expression": [
+          {
+            "type": "object",
+            "expression": {
+              "id": {"type": "string", "expression": "fixture_tile_001"}
+            }
+          }
+        ]
+      }
+    ],
+    "Steps": [
+      {
+        "ID": "compose-field-cdl",
+        "FanOut": {
+          "WorkItem": {
+            "FanOutExpression": "${fixture_tiles[*]}",
+            "IDTokenAccessor": ".id",
+            "OutputAccessor": ".id",
+            "Type": "python_script",
+            "OutputPrefix": "cdl-yanroy-fixture",
+            "OutputExtension": ".json",
+            "Parameters": {
+              "python_entrypoint": {
+                "type": "path",
+                "value": "scripts/cdl_yanroy_fixture.py"
+              },
+              "python_args": {
+                "type": "list",
+                "value": [
+                  "--cdl", "${data.cdl_grid.local_path}",
+                  "--fields", "${data.field_grid.local_path}",
+                  "--lookup", "${data.crop_lookup.local_path}",
+                  "--policy", "${data.assignment_policy.local_path}",
+                  "--year", "2023",
+                  "--tile", "fixture_tile_001",
+                  "--composition-out", "${artifact_dir}/field_cdl_composition.csv",
+                  "--dominant-out", "${artifact_dir}/field_dominant_crop.csv"
+                ]
+              },
+              "data_assets": {
+                "type": "data_assets",
+                "value": [
+                  {
+                    "binding_name": "cdl_grid",
+                    "provider_name": "cdl_fixture_zip",
+                    "kind": "raster_fixture_archive",
+                    "format": "zip_csv_grid",
+                    "provider": "local_file",
+                    "location": {
+                      "type": "local_file",
+                      "location_name": "fixture_data",
+                      "path": "archives/cdl_2023_fixture_tile_001.zip"
+                    },
+                    "parameters": {"year": 2023, "tile": "fixture_tile_001"},
+                    "cache": {
+                      "strategy": "worker_cache",
+                      "cache_key": "fixtures/cdl/2023/fixture_tile_001/source.zip",
+                      "immutable": true
+                    },
+                    "archive": {
+                      "type": "zip",
+                      "select": [
+                        {
+                          "member": "cdl_2023_fixture_tile_001.csv",
+                          "as": "cdl.csv",
+                          "required": true
+                        }
+                      ],
+                      "expose": "selected_path"
+                    },
+                    "materialization": {"strategy": "worker_cache"}
+                  },
+                  {
+                    "binding_name": "field_grid",
+                    "provider_name": "yanroy_fixture",
+                    "kind": "field_id_fixture",
+                    "format": "csv_grid",
+                    "provider": "registered_location",
+                    "location": {
+                      "type": "registered_location",
+                      "location_name": "fixture_data",
+                      "path": "yanroy/fixture_tile_001.csv"
+                    },
+                    "parameters": {"tile": "fixture_tile_001"},
+                    "materialization": {"strategy": "reference"}
+                  },
+                  {
+                    "binding_name": "crop_lookup",
+                    "provider_name": "crop_lookup",
+                    "kind": "lookup_table",
+                    "format": "csv",
+                    "provider": "registered_location",
+                    "location": {
+                      "type": "registered_location",
+                      "location_name": "fixture_data",
+                      "path": "lookups/crop_codes.csv"
+                    },
+                    "materialization": {"strategy": "reference"}
+                  },
+                  {
+                    "binding_name": "assignment_policy",
+                    "provider_name": "crop_assignment_policy",
+                    "kind": "policy",
+                    "format": "json",
+                    "provider": "registered_location",
+                    "location": {
+                      "type": "registered_location",
+                      "location_name": "fixture_data",
+                      "path": "policies/dominant_share_v1.json"
+                    },
+                    "materialization": {"strategy": "reference"}
+                  }
+                ]
+              },
+              "publish": {
+                "type": "publish_targets",
+                "value": {
+                  "field_cdl_composition_tile": {
+                    "from_artifact": "field_cdl_composition_tile",
+                    "target": "field_cdl_composition_tile",
+                    "location": {
+                      "type": "registered_location",
+                      "location_name": "published_data",
+                      "path": "field_cdl_composition/year=2023/tile=fixture_tile_001/field_cdl_composition.csv"
+                    },
+                    "overwrite_policy": "fail_if_exists",
+                    "parameters": {"year": 2023, "tile": "fixture_tile_001"}
+                  },
+                  "field_dominant_crop_tile": {
+                    "from_artifact": "field_dominant_crop_tile",
+                    "target": "field_dominant_crop_tile",
+                    "location": {
+                      "type": "registered_location",
+                      "location_name": "published_data",
+                      "path": "field_dominant_crop/year=2023/tile=fixture_tile_001/field_dominant_crop.csv"
+                    },
+                    "overwrite_policy": "fail_if_exists",
+                    "parameters": {"year": 2023, "tile": "fixture_tile_001"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "source_manifest": {
+    "files": [
+      {
+        "role": "python_entrypoint",
+        "path": "scripts/cdl_yanroy_fixture.py",
+        "content_type": "text/x-python"
+      }
+    ]
+  },
+  "variables": []
+}
