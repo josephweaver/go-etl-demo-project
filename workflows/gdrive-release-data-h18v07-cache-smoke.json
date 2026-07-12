@@ -1,0 +1,115 @@
+{
+  "workflow": {
+    "ID": "gdrive-release-data-h18v07-cache-smoke",
+    "Variables": [
+      {
+        "name": {
+          "namespace": "workflow",
+          "key": "cache_smoke_runs"
+        },
+        "type": "list",
+        "expression": [
+          {
+            "type": "object",
+            "expression": {
+              "id": {
+                "type": "string",
+                "expression": "h18v07_2010_field_segments"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Steps": [
+      {
+        "ID": "cache-release-data-h18v07",
+        "FanOut": {
+          "WorkItem": {
+            "FanOutExpression": "${cache_smoke_runs[*]}",
+            "IDTokenAccessor": ".id",
+            "OutputAccessor": ".id",
+            "Type": "python_script",
+            "IDPrefix": "gdrive-release-cache-smoke",
+            "OutputPrefix": "gdrive-release-cache-smoke",
+            "OutputExtension": ".json",
+            "Parameters": {
+              "python_entrypoint": {
+                "type": "path",
+                "value": "scripts/hello.py"
+              },
+              "python_environment": {
+                "type": "path",
+                "value": "environments/system-python.json"
+              },
+              "target_environment_id": {
+                "type": "string",
+                "value": "msu-hpcc-os009"
+              },
+              "data_assets": {
+                "type": "data_assets",
+                "value": [
+                  {
+                    "binding_name": "h18v07_2010_field_segments",
+                    "provider_name": "gdrive_release_data",
+                    "kind": "field_segments_archive_selection",
+                    "format": "seven_zip",
+                    "provider": "gdrive_rclone",
+                    "location": {
+                      "type": "gdrive_rclone",
+                      "remote": "gdrive",
+                      "drive_path": "Data/Field_Boundaries/ReleaseData.7z"
+                    },
+                    "integrity": {
+                      "size_bytes": 261861012,
+                      "required": true
+                    },
+                    "cache": {
+                      "strategy": "worker_cache",
+                      "cache_key": "gdrive/field_boundaries/release-data/source.7z",
+                      "immutable": true
+                    },
+                    "archive": {
+                      "type": "seven_zip",
+                      "select": [
+                        {
+                          "member": "h18v07/WELD_h18v07_2010_field_segments",
+                          "as": "WELD_h18v07_2010_field_segments",
+                          "required": true
+                        },
+                        {
+                          "member": "h18v07/WELD_h18v07_2010_field_segments.hdr",
+                          "as": "WELD_h18v07_2010_field_segments.hdr",
+                          "required": true
+                        }
+                      ],
+                      "expose": "selected_directory"
+                    },
+                    "materialization": {
+                      "strategy": "worker_cache"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "source_manifest": {
+    "files": [
+      {
+        "role": "python_entrypoint",
+        "path": "scripts/hello.py",
+        "content_type": "text/x-python"
+      },
+      {
+        "role": "python_environment",
+        "path": "environments/system-python.json",
+        "content_type": "application/json"
+      }
+    ]
+  },
+  "variables": []
+}

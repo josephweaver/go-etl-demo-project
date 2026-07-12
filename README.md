@@ -10,9 +10,15 @@ This repository keeps the small JSON fixtures that a client would submit or revi
 - `workflows/demo-local-singularity-workflow.json`
 - `workflows/demo-fake-hpcc-workflow.json`
 - `workflows/demo-docker-slurm-workflow.json`
+- `workflows/gdrive-field-boundaries-cache-smoke.json`
+- `workflows/gdrive-release-data-h18v07-cache-smoke.json`
+- `workflows/crossproduct-caretaker-scale.json`
 - `submissions/demo-workflow-run.json`
 - `submissions/demo-local-singularity-workflow-run.json`
 - `submissions/demo-fake-hpcc-workflow-run.json`
+- `submissions/gdrive-field-boundaries-cache-smoke-hpcc.json`
+- `submissions/gdrive-release-data-h18v07-cache-smoke-hpcc.json`
+- `submissions/crossproduct-caretaker-scale-hpcc.json`
 - `data/demo-summary-input.txt`
 - `data/demo-summary-input-2.txt`
 
@@ -25,6 +31,16 @@ The new `python-hello` fixture proves the source-admission-to-Python-execution p
 - `scripts/hello.py` uses only the Python standard library, reads `GOET_INPUT_JSON` when present, and writes one JSON document to `GOET_OUTPUT_JSON`.
 - `environments/system-python.json` is a small placeholder that documents the system-Python runner contract without requiring virtualenv, conda, uv, pip, or network access.
 - `data/input.json` is a tiny client-facing sample input file that the workflow stages as a support file.
+
+## Google Drive Cache Smoke
+
+`workflows/gdrive-field-boundaries-cache-smoke.json` declares a single Google Drive `gdrive_rclone` data asset for `Data/Field_Boundaries/field_segments_minmax_report.tsv`. The controller compiles the workflow into `cache_data -> python_script`; the Python step is intentionally trivial and only proves the cached asset unblocks compute.
+
+`workflows/gdrive-release-data-h18v07-cache-smoke.json` uses the same path for the larger `Data/Field_Boundaries/ReleaseData.7z` archive and selects `h18v07/WELD_h18v07_2010_field_segments` plus the matching `.hdr` through the external `seven_zip` extractor.
+
+## Crossproduct Caretaker Scale Smoke
+
+`workflows/crossproduct-caretaker-scale.json` uses canonical workflow syntax with `list.crossproduct(years, tiles)` to produce 16 independent `write_demo_output` work items. It is intended for HPCC caretaker capacity tests where the controller runtime has `worker_max_active` greater than one.
 
 ## Layout
 

@@ -1,0 +1,70 @@
+{
+  "api_version": "goet/v1alpha1",
+  "kind": "Controller",
+  "variables": [
+    {
+      "name": {
+        "namespace": "controller_config",
+        "key": "controller_url"
+      },
+      "type": "string",
+      "expression": "http://localhost:8081"
+    },
+    {
+      "name": {
+        "namespace": "controller_config",
+        "key": "local_worker_artifact"
+      },
+      "type": "string",
+      "expression": "../go-etl/.run/worker"
+    },
+    {
+      "name": {
+        "namespace": "controller_config",
+        "key": "controller_listen_port"
+      },
+      "type": "int",
+      "expression": 8081
+    },
+    {
+      "name": {
+        "namespace": "controller_config",
+        "key": "main_database_driver"
+      },
+      "type": "string",
+      "expression": "sqlite"
+    },
+    {
+      "name": {
+        "namespace": "controller_config",
+        "key": "main_database_connection_string"
+      },
+      "type": "string",
+      "expression": ".run/demo-controller/workflow-execution.sqlite"
+    }
+  ],
+  "execution_environment": {
+    "name": "local-direct",
+    "transports": [
+      {
+        "name": "local",
+        "type": "local"
+      }
+    ],
+    "dialect": {
+      "type": "bash"
+    },
+    "scheduler": {
+      "type": "direct_process"
+    },
+    "runtime": {
+      "type": "worker",
+      "settings": {
+        "root": ".run/demo-worker",
+        "controller_url": "http://localhost:8081",
+        "local_worker_artifact": ".run/worker",
+        "python_executable": "python3"
+      }
+    }
+  }
+}

@@ -1,0 +1,628 @@
+{
+  "workflow": {
+    "ID": "landcore-field-year-crop-smoke",
+    "Variables": [
+      {
+        "name": {"namespace": "workflow", "key": "tiles"},
+        "type": "list",
+        "expression": [
+          {"type": "string", "expression": "h18v07"},
+          {"type": "string", "expression": "h23v08"}
+        ]
+      },
+      {
+        "name": {"namespace": "workflow", "key": "years"},
+        "type": "list",
+        "expression": [
+          {"type": "int", "expression": 2010},
+          {"type": "int", "expression": 2011}
+        ]
+      },
+      {
+        "name": {"namespace": "workflow", "key": "tile_year_pairs"},
+        "type": "list",
+        "expression": [
+          {
+            "type": "list",
+            "expression": [
+              {"type": "string", "expression": "h18v07"},
+              {"type": "int", "expression": 2010},
+              {"type": "string", "expression": "h18v07-2010"},
+              {
+                "type": "list",
+                "expression": [
+                  {
+                    "type": "object",
+                    "expression": {
+                      "binding_name": {"type": "string", "expression": "field_segments"},
+                      "provider_name": {"type": "string", "expression": "yanroy_release_data"},
+                      "kind": {"type": "string", "expression": "field_id_raster"},
+                      "format": {"type": "string", "expression": "envi"},
+                      "provider": {"type": "string", "expression": "gdrive_rclone"},
+                      "location": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "gdrive_rclone"},
+                          "remote": {"type": "string", "expression": "gdrive"},
+                          "drive_path": {"type": "string", "expression": "Data/Field_Boundaries/ReleaseData.7z"}
+                        }
+                      },
+                      "cache": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"},
+                          "cache_key": {"type": "string", "expression": "gdrive/field_boundaries/release-data/source.7z"},
+                          "immutable": {"type": "bool", "expression": true}
+                        }
+                      },
+                      "archive": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "seven_zip"},
+                          "select": {
+                            "type": "list",
+                            "expression": [
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "h18v07/WELD_h18v07_2010_field_segments"},
+                                  "as": {"type": "string", "expression": "field_segments"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "h18v07/WELD_h18v07_2010_field_segments.hdr"},
+                                  "as": {"type": "string", "expression": "field_segments.hdr"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              }
+                            ]
+                          },
+                          "expose": {"type": "string", "expression": "selected_directory"}
+                        }
+                      },
+                      "materialization": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"}
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "expression": {
+                      "binding_name": {"type": "string", "expression": "cdl_raster"},
+                      "provider_name": {"type": "string", "expression": "nass_cdl_zip"},
+                      "kind": {"type": "string", "expression": "crop_id_raster"},
+                      "format": {"type": "string", "expression": "geotiff"},
+                      "provider": {"type": "string", "expression": "http"},
+                      "location": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "http"},
+                          "uri": {"type": "string", "expression": "https://www.nass.usda.gov/Research_and_Science/Cropland/Release/datasets/2010_30m_cdls.zip"}
+                        }
+                      },
+                      "cache": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"},
+                          "cache_key": {"type": "string", "expression": "nass/cdl/2010/source.zip"},
+                          "immutable": {"type": "bool", "expression": true}
+                        }
+                      },
+                      "archive": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "zip"},
+                          "select": {
+                            "type": "list",
+                            "expression": [
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "2010_30m_cdls.tif"},
+                                  "as": {"type": "string", "expression": "cdl.tif"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              }
+                            ]
+                          },
+                          "expose": {"type": "string", "expression": "selected_path"}
+                        }
+                      },
+                      "materialization": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"}
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "expression": [
+              {"type": "string", "expression": "h18v07"},
+              {"type": "int", "expression": 2011},
+              {"type": "string", "expression": "h18v07-2011"},
+              {
+                "type": "list",
+                "expression": [
+                  {
+                    "type": "object",
+                    "expression": {
+                      "binding_name": {"type": "string", "expression": "field_segments"},
+                      "provider_name": {"type": "string", "expression": "yanroy_release_data"},
+                      "kind": {"type": "string", "expression": "field_id_raster"},
+                      "format": {"type": "string", "expression": "envi"},
+                      "provider": {"type": "string", "expression": "gdrive_rclone"},
+                      "location": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "gdrive_rclone"},
+                          "remote": {"type": "string", "expression": "gdrive"},
+                          "drive_path": {"type": "string", "expression": "Data/Field_Boundaries/ReleaseData.7z"}
+                        }
+                      },
+                      "cache": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"},
+                          "cache_key": {"type": "string", "expression": "gdrive/field_boundaries/release-data/source.7z"},
+                          "immutable": {"type": "bool", "expression": true}
+                        }
+                      },
+                      "archive": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "seven_zip"},
+                          "select": {
+                            "type": "list",
+                            "expression": [
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "h18v07/WELD_h18v07_2010_field_segments"},
+                                  "as": {"type": "string", "expression": "field_segments"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "h18v07/WELD_h18v07_2010_field_segments.hdr"},
+                                  "as": {"type": "string", "expression": "field_segments.hdr"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              }
+                            ]
+                          },
+                          "expose": {"type": "string", "expression": "selected_directory"}
+                        }
+                      },
+                      "materialization": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"}
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "expression": {
+                      "binding_name": {"type": "string", "expression": "cdl_raster"},
+                      "provider_name": {"type": "string", "expression": "nass_cdl_zip"},
+                      "kind": {"type": "string", "expression": "crop_id_raster"},
+                      "format": {"type": "string", "expression": "geotiff"},
+                      "provider": {"type": "string", "expression": "http"},
+                      "location": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "http"},
+                          "uri": {"type": "string", "expression": "https://www.nass.usda.gov/Research_and_Science/Cropland/Release/datasets/2011_30m_cdls.zip"}
+                        }
+                      },
+                      "cache": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"},
+                          "cache_key": {"type": "string", "expression": "nass/cdl/2011/source.zip"},
+                          "immutable": {"type": "bool", "expression": true}
+                        }
+                      },
+                      "archive": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "zip"},
+                          "select": {
+                            "type": "list",
+                            "expression": [
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "2011_30m_cdls.tif"},
+                                  "as": {"type": "string", "expression": "cdl.tif"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              }
+                            ]
+                          },
+                          "expose": {"type": "string", "expression": "selected_path"}
+                        }
+                      },
+                      "materialization": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"}
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "expression": [
+              {"type": "string", "expression": "h23v08"},
+              {"type": "int", "expression": 2010},
+              {"type": "string", "expression": "h23v08-2010"},
+              {
+                "type": "list",
+                "expression": [
+                  {
+                    "type": "object",
+                    "expression": {
+                      "binding_name": {"type": "string", "expression": "field_segments"},
+                      "provider_name": {"type": "string", "expression": "yanroy_release_data"},
+                      "kind": {"type": "string", "expression": "field_id_raster"},
+                      "format": {"type": "string", "expression": "envi"},
+                      "provider": {"type": "string", "expression": "gdrive_rclone"},
+                      "location": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "gdrive_rclone"},
+                          "remote": {"type": "string", "expression": "gdrive"},
+                          "drive_path": {"type": "string", "expression": "Data/Field_Boundaries/ReleaseData.7z"}
+                        }
+                      },
+                      "cache": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"},
+                          "cache_key": {"type": "string", "expression": "gdrive/field_boundaries/release-data/source.7z"},
+                          "immutable": {"type": "bool", "expression": true}
+                        }
+                      },
+                      "archive": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "seven_zip"},
+                          "select": {
+                            "type": "list",
+                            "expression": [
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "h23v08/WELD_h23v08_2010_field_segments"},
+                                  "as": {"type": "string", "expression": "field_segments"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "h23v08/WELD_h23v08_2010_field_segments.hdr"},
+                                  "as": {"type": "string", "expression": "field_segments.hdr"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              }
+                            ]
+                          },
+                          "expose": {"type": "string", "expression": "selected_directory"}
+                        }
+                      },
+                      "materialization": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"}
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "expression": {
+                      "binding_name": {"type": "string", "expression": "cdl_raster"},
+                      "provider_name": {"type": "string", "expression": "nass_cdl_zip"},
+                      "kind": {"type": "string", "expression": "crop_id_raster"},
+                      "format": {"type": "string", "expression": "geotiff"},
+                      "provider": {"type": "string", "expression": "http"},
+                      "location": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "http"},
+                          "uri": {"type": "string", "expression": "https://www.nass.usda.gov/Research_and_Science/Cropland/Release/datasets/2010_30m_cdls.zip"}
+                        }
+                      },
+                      "cache": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"},
+                          "cache_key": {"type": "string", "expression": "nass/cdl/2010/source.zip"},
+                          "immutable": {"type": "bool", "expression": true}
+                        }
+                      },
+                      "archive": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "zip"},
+                          "select": {
+                            "type": "list",
+                            "expression": [
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "2010_30m_cdls.tif"},
+                                  "as": {"type": "string", "expression": "cdl.tif"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              }
+                            ]
+                          },
+                          "expose": {"type": "string", "expression": "selected_path"}
+                        }
+                      },
+                      "materialization": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"}
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "expression": [
+              {"type": "string", "expression": "h23v08"},
+              {"type": "int", "expression": 2011},
+              {"type": "string", "expression": "h23v08-2011"},
+              {
+                "type": "list",
+                "expression": [
+                  {
+                    "type": "object",
+                    "expression": {
+                      "binding_name": {"type": "string", "expression": "field_segments"},
+                      "provider_name": {"type": "string", "expression": "yanroy_release_data"},
+                      "kind": {"type": "string", "expression": "field_id_raster"},
+                      "format": {"type": "string", "expression": "envi"},
+                      "provider": {"type": "string", "expression": "gdrive_rclone"},
+                      "location": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "gdrive_rclone"},
+                          "remote": {"type": "string", "expression": "gdrive"},
+                          "drive_path": {"type": "string", "expression": "Data/Field_Boundaries/ReleaseData.7z"}
+                        }
+                      },
+                      "cache": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"},
+                          "cache_key": {"type": "string", "expression": "gdrive/field_boundaries/release-data/source.7z"},
+                          "immutable": {"type": "bool", "expression": true}
+                        }
+                      },
+                      "archive": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "seven_zip"},
+                          "select": {
+                            "type": "list",
+                            "expression": [
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "h23v08/WELD_h23v08_2010_field_segments"},
+                                  "as": {"type": "string", "expression": "field_segments"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "h23v08/WELD_h23v08_2010_field_segments.hdr"},
+                                  "as": {"type": "string", "expression": "field_segments.hdr"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              }
+                            ]
+                          },
+                          "expose": {"type": "string", "expression": "selected_directory"}
+                        }
+                      },
+                      "materialization": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"}
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "expression": {
+                      "binding_name": {"type": "string", "expression": "cdl_raster"},
+                      "provider_name": {"type": "string", "expression": "nass_cdl_zip"},
+                      "kind": {"type": "string", "expression": "crop_id_raster"},
+                      "format": {"type": "string", "expression": "geotiff"},
+                      "provider": {"type": "string", "expression": "http"},
+                      "location": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "http"},
+                          "uri": {"type": "string", "expression": "https://www.nass.usda.gov/Research_and_Science/Cropland/Release/datasets/2011_30m_cdls.zip"}
+                        }
+                      },
+                      "cache": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"},
+                          "cache_key": {"type": "string", "expression": "nass/cdl/2011/source.zip"},
+                          "immutable": {"type": "bool", "expression": true}
+                        }
+                      },
+                      "archive": {
+                        "type": "object",
+                        "expression": {
+                          "type": {"type": "string", "expression": "zip"},
+                          "select": {
+                            "type": "list",
+                            "expression": [
+                              {
+                                "type": "object",
+                                "expression": {
+                                  "member": {"type": "string", "expression": "2011_30m_cdls.tif"},
+                                  "as": {"type": "string", "expression": "cdl.tif"},
+                                  "required": {"type": "bool", "expression": true}
+                                }
+                              }
+                            ]
+                          },
+                          "expose": {"type": "string", "expression": "selected_path"}
+                        }
+                      },
+                      "materialization": {
+                        "type": "object",
+                        "expression": {
+                          "strategy": {"type": "string", "expression": "worker_cache"}
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": {"namespace": "workflow", "key": "package_runs"},
+        "type": "list",
+        "expression": [
+          {"type": "string", "expression": "archive"}
+        ]
+      }
+    ],
+    "Steps": [
+      {
+        "ID": "pair-counts",
+        "FanOut": {
+          "WorkItem": {
+            "FanOutExpression": "${tile_year_pairs[*]}",
+            "IDTokenAccessor": "[2]",
+            "OutputAccessor": "[2]",
+            "Type": "python_script",
+            "IDPrefix": "field-year-crop-pair",
+            "OutputPrefix": "field-year-crop-pair",
+            "OutputExtension": ".json",
+            "Parameters": {
+              "python_entrypoint": {"type": "path", "value": "scripts/landcore_field_year_crop_pair.py"},
+              "python_environment": {"type": "path", "value": "environments/system-python.json"},
+              "tile": {"type": "string", "value": ""},
+              "year": {"type": "int", "value": 0},
+              "pair_token": {"type": "string", "value": ""},
+              "geospatial_executable": {"type": "path", "value": "/goetl/goet-geospatial"},
+              "target_environment_id": {"type": "string", "value": "msu-hpcc-os009"},
+              "data_assets": {"type": "data_assets", "value": []}
+            },
+            "ParameterAccessors": {
+              "tile": "[0]",
+              "year": "[1]",
+              "pair_token": "[2]",
+              "data_assets": "[3]"
+            }
+          }
+        }
+      },
+      {
+        "ID": "package-archive",
+        "FanOut": {
+          "WorkItem": {
+            "FanOutExpression": "${package_runs[*]}",
+            "Type": "python_script",
+            "IDPrefix": "field-year-crop-package",
+            "OutputPrefix": "field-year-crop-package",
+            "OutputExtension": ".json",
+            "Parameters": {
+              "python_entrypoint": {"type": "path", "value": "scripts/package_field_year_crop_archive.py"},
+              "python_environment": {"type": "path", "value": "environments/system-python.json"},
+              "target_environment_id": {"type": "string", "value": "msu-hpcc-os009"},
+              "pair_records": {
+                "type": "list",
+                "value": [
+                  ["h18v07", 2010, "h18v07-2010"],
+                  ["h18v07", 2011, "h18v07-2011"],
+                  ["h23v08", 2010, "h23v08-2010"],
+                  ["h23v08", 2011, "h23v08-2011"]
+                ]
+              },
+              "pair_id_prefix": {"type": "string", "value": "field-year-crop-pair"},
+              "pair_stage_index": {"type": "int", "value": 0},
+              "pair_step_index": {"type": "int", "value": 0},
+              "publish": {
+                "type": "publish_targets",
+                "value": {
+                  "field_year_crop_archive": {
+                    "from_artifact": "field_year_crop_archive",
+                    "target": "field_year_crop_archive",
+                    "location": {
+                      "type": "gdrive_rclone",
+                      "remote": "gdrive",
+                      "drive_path": "Data/ETL/test/field-year-crop.zip"
+                    },
+                    "overwrite_policy": "fail_if_exists"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "source_manifest": {
+    "files": [
+      {
+        "role": "python_entrypoint",
+        "path": "scripts/landcore_field_year_crop_pair.py",
+        "content_type": "text/x-python"
+      },
+      {
+        "role": "python_entrypoint",
+        "path": "scripts/package_field_year_crop_archive.py",
+        "content_type": "text/x-python"
+      },
+      {
+        "role": "python_environment",
+        "path": "environments/system-python.json",
+        "content_type": "application/json"
+      }
+    ]
+  },
+  "variables": []
+}

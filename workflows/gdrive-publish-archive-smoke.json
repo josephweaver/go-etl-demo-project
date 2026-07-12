@@ -1,0 +1,85 @@
+{
+  "workflow": {
+    "ID": "gdrive-publish-archive-smoke",
+    "Variables": [
+      {
+        "name": {
+          "namespace": "workflow",
+          "key": "publish_smoke_runs"
+        },
+        "type": "list",
+        "expression": [
+          {
+            "type": "object",
+            "expression": {
+              "id": {
+                "type": "string",
+                "expression": "publish_archive_2000_2002"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Steps": [
+      {
+        "ID": "create-and-publish-archive",
+        "FanOut": {
+          "WorkItem": {
+            "FanOutExpression": "${publish_smoke_runs[*]}",
+            "IDTokenAccessor": ".id",
+            "OutputAccessor": ".id",
+            "Type": "python_script",
+            "IDPrefix": "gdrive-publish-archive-smoke",
+            "OutputPrefix": "gdrive-publish-archive-smoke",
+            "OutputExtension": ".json",
+            "Parameters": {
+              "python_entrypoint": {
+                "type": "path",
+                "value": "scripts/make_publish_smoke_archive.py"
+              },
+              "python_environment": {
+                "type": "path",
+                "value": "environments/system-python.json"
+              },
+              "target_environment_id": {
+                "type": "string",
+                "value": "msu-hpcc-os009"
+              },
+              "publish": {
+                "type": "publish_targets",
+                "value": {
+                  "publish_smoke_archive": {
+                    "from_artifact": "publish_smoke_archive",
+                    "target": "publish_smoke_archive",
+                    "location": {
+                      "type": "gdrive_rclone",
+                      "remote": "gdrive",
+                      "drive_path": "Data/ETL/test/goetl-publish-smoke.zip"
+                    },
+                    "overwrite_policy": "fail_if_exists"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "source_manifest": {
+    "files": [
+      {
+        "role": "python_entrypoint",
+        "path": "scripts/make_publish_smoke_archive.py",
+        "content_type": "text/x-python"
+      },
+      {
+        "role": "python_environment",
+        "path": "environments/system-python.json",
+        "content_type": "application/json"
+      }
+    ]
+  },
+  "variables": []
+}

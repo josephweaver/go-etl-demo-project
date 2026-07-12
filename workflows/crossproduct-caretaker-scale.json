@@ -1,0 +1,52 @@
+{
+  "api_version": "goet/v1alpha1",
+  "kind": "Workflow",
+  "id": "crossproduct-caretaker-scale",
+  "variables": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "tiles": [
+      "h18v07",
+      "h18v08",
+      "h23v07",
+      "h23v08"
+    ],
+    "year_tile_pairs": {
+      "$type": "list",
+      "$call": "list.crossproduct",
+      "$args": [
+        {
+          "$ref": "years"
+        },
+        {
+          "$ref": "tiles"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "write-pair-demo",
+      "fan_out": {
+        "over": "${workflow.year_tile_pairs[*]}",
+        "as": "pair",
+        "id": "${pair[0]}-${pair[1]}",
+        "output": "${pair[1]}-${pair[0]}"
+      },
+      "work": {
+        "type": "write_demo_output",
+        "output_prefix": "crossproduct-demo",
+        "output_extension": ".txt",
+        "parameters": {
+          "year": "${pair[0]}",
+          "tile": "${pair[1]}",
+          "label": "year-${pair[0]}-tile-${pair[1]}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "workflow": {
+    "ID": "gdrive-field-boundaries-cache-smoke",
+    "Variables": [
+      {
+        "name": {
+          "namespace": "workflow",
+          "key": "cache_smoke_runs"
+        },
+        "type": "list",
+        "expression": [
+          {
+            "type": "object",
+            "expression": {
+              "id": {
+                "type": "string",
+                "expression": "field_segments_minmax_report"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Steps": [
+      {
+        "ID": "cache-field-boundaries-report",
+        "FanOut": {
+          "WorkItem": {
+            "FanOutExpression": "${cache_smoke_runs[*]}",
+            "IDTokenAccessor": ".id",
+            "OutputAccessor": ".id",
+            "Type": "python_script",
+            "IDPrefix": "gdrive-cache-smoke",
+            "OutputPrefix": "gdrive-cache-smoke",
+            "OutputExtension": ".json",
+            "Parameters": {
+              "python_entrypoint": {
+                "type": "path",
+                "value": "scripts/hello.py"
+              },
+              "python_environment": {
+                "type": "path",
+                "value": "environments/system-python.json"
+              },
+              "target_environment_id": {
+                "type": "string",
+                "value": "msu-hpcc-os009"
+              },
+              "data_assets": {
+                "type": "data_assets",
+                "value": [
+                  {
+                    "binding_name": "field_segments_minmax_report",
+                    "provider_name": "gdrive_field_boundaries",
+                    "kind": "tabular_report",
+                    "format": "tsv",
+                    "provider": "gdrive_rclone",
+                    "location": {
+                      "type": "gdrive_rclone",
+                      "remote": "gdrive",
+                      "drive_path": "Data/Field_Boundaries/field_segments_minmax_report.tsv"
+                    },
+                    "integrity": {
+                      "size_bytes": 31501,
+                      "required": true
+                    },
+                    "cache": {
+                      "strategy": "worker_cache",
+                      "cache_key": "gdrive/field_boundaries/field_segments_minmax_report.tsv",
+                      "immutable": false
+                    },
+                    "materialization": {
+                      "strategy": "worker_cache"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "source_manifest": {
+    "files": [
+      {
+        "role": "python_entrypoint",
+        "path": "scripts/hello.py",
+        "content_type": "text/x-python"
+      },
+      {
+        "role": "python_environment",
+        "path": "environments/system-python.json",
+        "content_type": "application/json"
+      }
+    ]
+  },
+  "variables": []
+}
